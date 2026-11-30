@@ -51,7 +51,7 @@ extension View {
 
 // MARK: - Cursor Helpers
 
-#if canImport(AppKit)
+#if os(macOS)
   /// Cursor types for interactive flow elements.
   public enum FlowCursor {
     case grab, grabbing, pointer, crosshair, `default`
@@ -120,7 +120,7 @@ struct SnapLine {
 
 // MARK: - Secondary Action (Context Menu Trigger)
 
-#if canImport(AppKit)
+#if os(macOS)
   struct SecondaryClickModifier: ViewModifier {
     let action: () -> Void
 
@@ -220,7 +220,7 @@ extension View {
 
 // MARK: - macOS Scroll Wheel Handling
 
-#if canImport(AppKit)
+#if os(macOS)
   struct ScrollWheelModifier: ViewModifier {
     let onScroll: (CGSize, CGPoint) -> Void
 
@@ -311,7 +311,7 @@ func canvasShouldHandleKey(isCanvasActive: Bool, isInCanvasWindow: Bool, isEditi
   isCanvasActive && isInCanvasWindow && !isEditingText
 }
 
-#if canImport(AppKit)
+#if os(macOS)
   /// Routes key presses to the canvas through a window-local event monitor.
   ///
   /// Unlike a first-responder view, the monitor needs no focus of its own: it

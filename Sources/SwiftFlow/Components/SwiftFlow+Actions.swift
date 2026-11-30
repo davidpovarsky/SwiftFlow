@@ -7,7 +7,7 @@ extension SwiftFlow {
   /// Whether the multi-selection key (Command on macOS, React Flow's
   /// `multiSelectionKeyCode`) is held.
   private var isMultiSelectionActive: Bool {
-    #if canImport(AppKit)
+    #if os(macOS)
       NSEvent.modifierFlags.contains(.command)
     #else
       false
@@ -90,7 +90,7 @@ extension SwiftFlow {
 
 // MARK: - Keyboard (macOS)
 
-#if canImport(AppKit)
+#if os(macOS)
   extension SwiftFlow {
     /// Handles canvas shortcuts. Returns `true` when the event was consumed.
     func handleKeyEvent(_ event: NSEvent) -> Bool {

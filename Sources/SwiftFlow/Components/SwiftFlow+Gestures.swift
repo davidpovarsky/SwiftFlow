@@ -53,7 +53,7 @@ extension SwiftFlow {
   }
 
   private func shouldDrawSelectionBox() -> Bool {
-    #if canImport(AppKit)
+    #if os(macOS)
       let shiftDown = NSEvent.modifierFlags.contains(.shift)
     #else
       let shiftDown = false

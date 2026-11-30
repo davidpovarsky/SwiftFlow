@@ -26,7 +26,7 @@ extension SwiftFlow {
       }
       .gesture(canvasDragGesture)
       .simultaneousGesture(flowState.isInteractive && zoomOnPinch ? magnificationGesture : nil)
-      #if canImport(AppKit)
+      #if os(macOS)
         .if(panOnScroll || zoomOnScroll) { view in
           view.onScrollWheel { delta, location in
             guard flowState.isInteractive else { return }
@@ -173,7 +173,7 @@ extension SwiftFlow {
         selectNode(node)
       }
     )
-    #if canImport(AppKit)
+    #if os(macOS)
       .onHover { hovering in
         if hovering {
           onNodeMouseEnter?(node)
@@ -324,7 +324,7 @@ extension SwiftFlow {
       guard isSelectable else { return }
       selectEdge(edge)
     }
-    #if canImport(AppKit)
+    #if os(macOS)
       .onHover { hovering in
         if hovering {
           onEdgeMouseEnter?(edge)

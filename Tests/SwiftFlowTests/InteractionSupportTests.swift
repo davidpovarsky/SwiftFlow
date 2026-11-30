@@ -187,7 +187,7 @@ struct KeyboardFocusTests {
   }
 }
 
-#if canImport(AppKit)
+#if os(macOS)
   import AppKit
 
   /// Dispatches real events through `NSApplication` to the canvas key monitor.

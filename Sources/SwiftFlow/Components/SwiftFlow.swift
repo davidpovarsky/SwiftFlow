@@ -400,7 +400,7 @@ public struct SwiftFlow<
       .contentShape(Rectangle())
       .onAppear { updateViewSize(proxy.size) }
       .onValueChange(of: proxy.size) { updateViewSize($0) }
-      #if canImport(AppKit)
+      #if os(macOS)
         .onKeyDown { event in
           guard flowState.isInteractive && elementsSelectable else { return false }
           return handleKeyEvent(event)

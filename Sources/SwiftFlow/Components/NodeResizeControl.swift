@@ -211,7 +211,7 @@ enum ResizeCursor {
 extension View {
   @ViewBuilder
   fileprivate func cursor(_ cursor: ResizeCursor) -> some View {
-    #if canImport(AppKit)
+    #if os(macOS)
       // AppKit has no public diagonal resize cursors before macOS 15, so the
       // diagonal handles use the crosshair.
       switch cursor {
